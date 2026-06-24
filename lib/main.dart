@@ -24,7 +24,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// ─── Category Model ───────────────────────────────────────────
 class TaskCategory {
   final String name;
   final Color color;
@@ -45,7 +44,6 @@ const List<TaskCategory> categories = [
   TaskCategory(name: 'Other',   color: Colors.grey,       icon: Icons.folder),
 ];
 
-// ─── Task Model ───────────────────────────────────────────────
 class Task {
   String title;
   bool done;
@@ -62,7 +60,6 @@ class Task {
   });
 }
 
-// ─── Home Page ────────────────────────────────────────────────
 class TodoHomePage extends StatefulWidget {
   const TodoHomePage({super.key});
 
@@ -130,7 +127,6 @@ class _TodoHomePageState extends State<TodoHomePage> {
       ),
       body: Column(
         children: [
-          // ── Category Filter Chips ──
           SizedBox(
             height: 60,
             child: ListView.builder(
@@ -165,7 +161,6 @@ class _TodoHomePageState extends State<TodoHomePage> {
             ),
           ),
 
-          // ── Task List ──
           Expanded(
             child: _filteredTasks.isEmpty
                 ? const Center(
@@ -249,7 +244,6 @@ class _TodoHomePageState extends State<TodoHomePage> {
   }
 }
 
-// ─── Add Task Bottom Sheet ────────────────────────────────────
 class AddTaskSheet extends StatefulWidget {
   final void Function(String title, String category, DateTime? reminder) onAdd;
 
@@ -301,7 +295,6 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                   TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
 
-          // Task title input
           TextField(
             controller: _controller,
             autofocus: true,
@@ -316,7 +309,6 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
           ),
           const SizedBox(height: 16),
 
-          // Category selector
           const Text('Category',
               style: TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
@@ -346,7 +338,6 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
           ),
           const SizedBox(height: 16),
 
-          // Reminder picker
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.alarm, color: Colors.deepPurple),
@@ -361,7 +352,6 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
           ),
           const SizedBox(height: 16),
 
-          // Add button
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
